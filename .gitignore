@@ -1,0 +1,45 @@
+# ==============================
+# CrisisHub - .gitignore
+# ==============================
+
+# Maven - arquivos gerados na compilação
+target/
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+
+# Logs
+*.log
+
+# VS Code
+.vscode/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Arquivos temporários
+*.tmp
+*.temp
+*.swp
+
+# Variáveis de ambiente / credenciais
+.env
+.env.*
+!.env.example
+
+# Arquivos de backup
+*.bak
+*.backup
