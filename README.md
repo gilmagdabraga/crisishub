@@ -320,17 +320,17 @@ mvn test
 
 Resultado final validado:
 
+
 ```text
-Tests run: 3
+Tests run: 6
 Failures: 0
 Errors: 0
 Skipped: 0
 BUILD SUCCESS
 ```
 
-![Testes Maven concluídos com sucesso](docs/images/maven-test-build-success.png)
+![Testes Maven concluídos com sucesso](docs/images/maven-test-build-success-6-testes.png)
 
-O aviso do Mockito sobre autoanexação do agente não representa falha dos testes.
 
 ## Gerando o arquivo executável
 
@@ -373,7 +373,7 @@ As evidências confirmam com sucesso:
 - cálculo automático do impacto financeiro por canal;
 - consolidação e persistência do custo total do postmortem;
 - tratamento de incidente inexistente e de postmortem duplicado;
-- execução de 3 testes automatizados sem falhas;
+- execução de 6 testes automatizados sem falhas;
 - geração do pacote executável.
 
 As telas de erro foram mantidas junto das respectivas correções para documentar a evolução técnica do MVP. As evidências marcadas como **sucesso** representam o comportamento final validado.
