@@ -70,12 +70,11 @@ public class PostmortemController {
     ) {
 
         return postmortemService
-            .registrarImpactoCanal(
-                id,
-                request.canalId(),
-                request.volumetria(),
-                request.valorConsolidado()
-            );
+       .registrarImpactoCanal(
+        id,
+        request.canalId(),
+        request.volumetria()
+    );
     }
 
     @PatchMapping("/{id}/indicadores-experiencia")

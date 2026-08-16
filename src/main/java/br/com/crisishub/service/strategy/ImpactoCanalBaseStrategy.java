@@ -6,18 +6,22 @@ public abstract class ImpactoCanalBaseStrategy
         implements ImpactoCanalStrategy {
 
     @Override
-    public BigDecimal processarValor(
+    public BigDecimal calcularImpacto(
         Long volumetria,
-        BigDecimal valorConsolidado
+        BigDecimal custoUnitario
     ) {
 
         validarVolumetria(volumetria);
-        validarValorConsolidado(valorConsolidado);
+        validarCustoUnitario(custoUnitario);
 
-        return valorConsolidado;
+        return custoUnitario.multiply(
+            BigDecimal.valueOf(volumetria)
+        );
     }
 
-    protected void validarVolumetria(Long volumetria) {
+    protected void validarVolumetria(
+        Long volumetria
+    ) {
 
         if (volumetria == null) {
             throw new IllegalArgumentException(
@@ -32,23 +36,23 @@ public abstract class ImpactoCanalBaseStrategy
         }
     }
 
-    protected void validarValorConsolidado(
-        BigDecimal valorConsolidado
+    protected void validarCustoUnitario(
+        BigDecimal custoUnitario
     ) {
 
-        if (valorConsolidado == null) {
+        if (custoUnitario == null) {
             throw new IllegalArgumentException(
-                "O valor consolidado é obrigatório."
+                "O custo unitário é obrigatório."
             );
         }
 
         if (
-            valorConsolidado.compareTo(
+            custoUnitario.compareTo(
                 BigDecimal.ZERO
             ) < 0
         ) {
             throw new IllegalArgumentException(
-                "O valor consolidado não pode ser negativo."
+                "O custo unitário não pode ser negativo."
             );
         }
     }

@@ -220,6 +220,40 @@ A tentativa de criar um segundo postmortem para o mesmo incidente passou a retor
 
 Essa evidência confirma que a regra de negócio e o tratamento global de exceções estão funcionando.
 
+### 4. Validação da disponibilidade em D+1 útil — sucesso
+
+Ao tentar iniciar um postmortem criado com dados ainda indisponíveis, a API retornou `400` com a mensagem `Os dados ainda não estão disponíveis. Aguarde o D+1 útil.`:
+
+![Bloqueio do início antes do D+1 útil](docs/images/swagger-postmortem-d1-bloqueio-400.png)
+
+Esse resultado confirma que o sistema impede o início da elaboração antes da data calculada para disponibilização dos dados.
+
+Para concluir o teste do fluxo, foi utilizado um incidente normalizado com período anterior. A criação do novo postmortem retornou `201 Created`, status `AGUARDANDO_DADOS` e data de disponibilidade em `14/08/2026`:
+
+![Postmortem criado com dados já disponíveis](docs/images/swagger-postmortem-criado-dados-disponiveis-201.png)
+
+### 5. Cálculo automático do impacto financeiro — sucesso
+
+O registro de impacto recebe somente o canal de atendimento e a volumetria. O backend recupera o custo unitário do canal e calcula automaticamente o valor consolidado:
+
+```text
+Automatizado:         820 × R$ 0,50  = R$   410,00
+BPO:                  245 × R$ 10,00 = R$ 2.450,00
+Backoffice Interno:    91 × R$ 38,00 = R$ 3.458,00
+                                          -----------
+Custo total:                              R$ 6.318,00
+```
+
+Depois do início da elaboração, o postmortem `3`, associado ao incidente `4`, apresentou status `EM_ELABORACAO` e `custoTotal` igual a `6318`:
+
+![Postmortem iniciado com custo total calculado](docs/images/swagger-postmortem-iniciado-custo-total.png)
+
+A consulta `GET /api/postmortems/3` também retornou `200` e confirmou a persistência do custo total calculado:
+
+![Consulta do postmortem com custo total de 6318](docs/images/swagger-postmortem-get-custo-total-6318.png)
+
+Essas evidências demonstram que o usuário informa a volumetria, enquanto o sistema utiliza o custo unitário cadastrado para calcular os impactos individuais e consolidar automaticamente o custo total do incidente.
+
 ## Principais endpoints
 
 ### Incidentes
@@ -335,6 +369,9 @@ As evidências confirmam com sucesso:
 - persistência, consulta, normalização e inativação de incidentes;
 - criação e persistência do postmortem;
 - consulta do postmortem por DTO;
+- bloqueio do início do postmortem antes do D+1 útil;
+- cálculo automático do impacto financeiro por canal;
+- consolidação e persistência do custo total do postmortem;
 - tratamento de incidente inexistente e de postmortem duplicado;
 - execução de 3 testes automatizados sem falhas;
 - geração do pacote executável.

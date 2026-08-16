@@ -172,8 +172,7 @@ public class PostmortemService {
     public ImpactoCanal registrarImpactoCanal(
         Long postmortemId,
         Long canalId,
-        Long volumetria,
-        BigDecimal valorConsolidado
+        Long volumetria
     ) {
 
         Postmortem postmortem =
@@ -190,6 +189,12 @@ public class PostmortemService {
                             "Canal de atendimento não encontrado."
                         )
                 );
+
+        if (!canal.isAtivo()) {
+            throw new IllegalStateException(
+                "Não é possível registrar impacto para um canal inativo."
+            );
+        }
 
         if (
             impactoCanalRepository
@@ -208,10 +213,10 @@ public class PostmortemService {
                 canal.getTipoCanal()
             );
 
-        BigDecimal valorProcessado =
-            strategy.processarValor(
+        BigDecimal valorCalculado =
+            strategy.calcularImpacto(
                 volumetria,
-                valorConsolidado
+                canal.getCustoUnitario()
             );
 
         ImpactoCanal impacto =
@@ -219,7 +224,7 @@ public class PostmortemService {
                 postmortem,
                 canal,
                 volumetria,
-                valorProcessado
+                valorCalculado
             );
 
         postmortem.adicionarImpacto(

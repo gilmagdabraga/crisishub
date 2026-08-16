@@ -8,8 +8,8 @@ public interface ImpactoCanalStrategy {
 
     TipoCanalAtendimento getTipoCanal();
 
-    BigDecimal processarValor(
+    BigDecimal calcularImpacto(
         Long volumetria,
-        BigDecimal valorConsolidado
+        BigDecimal custoUnitario
     );
 }
